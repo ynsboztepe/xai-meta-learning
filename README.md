@@ -29,7 +29,7 @@ Bu proje, **LCBench** veri seti üzerinde meta-öğrenme (meta-learning) yaklaş
 ## 🏗️ Proje Mimarisi
 
 ```
-xai-meta-learning-flask/
+xai-meta-learning/
 │
 ├── app.py                          # 🌐 Flask web sunucusu (ana uygulama)
 ├── main.py                         # 🚀 Pipeline giriş noktası
@@ -83,8 +83,8 @@ xai-meta-learning-flask/
 ### 1. Repoyu Klonlayın
 
 ```bash
-git clone https://github.com/KULLANICI_ADIN/xai-meta-learning-flask.git
-cd xai-meta-learning-flask
+git clone https://github.com/ynsboztepe/xai-meta-learning.git
+cd xai-meta-learning
 ```
 
 ### 2. Sanal Ortam Oluşturun ve Aktifleştirin
