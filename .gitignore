@@ -1,0 +1,62 @@
+# =============================================
+# Python
+# =============================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# =============================================
+# Virtual Environment
+# =============================================
+venv/
+.venv/
+env/
+
+# =============================================
+# Büyük Veri Dosyaları (GitHub 100MB limiti)
+# =============================================
+# Ham veri (3.1 GB) — GitHub'a yüklenemez
+data/raw/data_2k.json
+
+# İşlenmiş büyük veri dosyaları (85-95 MB)
+data/processed/lcbench_features.csv
+data/processed/lcbench_features_clean.csv
+
+# =============================================
+# NOT: Aşağıdakiler Git'e DAHİL edilecektir
+# - data/processed/X_test_sample.csv (27 MB) → uygulama çalışması için gerekli
+# - models/meta_model.pkl (352 KB) → eğitilmiş model
+# - models/data_imputer.pkl (5 KB) → imputer
+# - data/raw/metafeatures.json (108 KB)
+# =============================================
+
+# =============================================
+# macOS
+# =============================================
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# =============================================
+# IDE / Editor
+# =============================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# =============================================
+# Jupyter Notebooks Checkpoints
+# =============================================
+.ipynb_checkpoints/
+
+# =============================================
+# Misc
+# =============================================
+*.log
