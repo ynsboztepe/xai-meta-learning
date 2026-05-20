@@ -1,9 +1,9 @@
-# 🧠 XAI Meta-Learning — Açıklanabilir Yapay Zeka ile Eğitim Başarı Tahmini
+# 🧠 XAI Meta-Learning — Explainable Early Training Outcome Prediction
 
 <div align="center">
 
-**Derin öğrenme modelinin eğitim başarısını, daha eğitim bitmeden tahmin edin.**
-**SHAP tabanlı kök neden analizi ile modelin *neden* öyle karar verdiğini anlayın.**
+**Predict whether a deep learning training run will succeed — before it finishes.**
+**Understand *why* the model made that decision through SHAP-based root cause analysis.**
 
 ![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-2.x-000000?style=for-the-badge&logo=flask&logoColor=white)
@@ -14,80 +14,80 @@
 
 ---
 
-## 📌 Proje Özeti
+## 📌 Overview
 
-Bu proje, **LCBench** veri seti üzerinde meta-öğrenme (meta-learning) yaklaşımını kullanarak, bir derin öğrenme modelinin eğitiminin **ilk 10 epoch'una** bakarak **50. epoch sonundaki başarı durumunu** tahmin eder.
+This project applies **meta-learning** on the [LCBench](https://github.com/automl/LCBench) benchmark to predict whether a neural network training configuration will **succeed or fail** at epoch 50 — using only the **first 10 epochs** of training data.
 
-### Ne Yapar?
+### Key Capabilities
 
-1. **Erken Tahmin**: İlk 10 epoch'taki loss/accuracy trendlerini ve hiperparametre konfigürasyonunu analiz ederek, eğitimin tamamlanmasını beklemeden başarılı olup olmayacağını tahmin eder.
-2. **Açıklanabilir Karar**: SHAP (SHapley Additive exPlanations) ile her bir özelliğin tahmine olan katkısını görselleştirir — "neden başarısız?" sorusuna somut cevap verir.
-3. **İnteraktif Web Arayüzü**: Flask tabanlı dashboard ile modelle etkileşim kurabilir, hazır senaryoları test edebilir, kendi konfigürasyonunuzu girebilirsiniz.
+- **Early Stopping Advisor** — Analyzes loss/accuracy trends and hyperparameter configurations from the first 10 epochs to predict final training outcome, saving compute time and resources.
+- **Explainable Decisions** — Uses SHAP (SHapley Additive exPlanations) to decompose every prediction into per-feature contributions, answering *"why did it fail?"* with concrete evidence.
+- **Interactive Web Dashboard** — A Flask-powered dark-themed UI with three tabs: global model overview, single-configuration prediction with SHAP visualization, and a test data explorer.
 
 ---
 
-## 🏗️ Proje Mimarisi
+## 🏗️ Project Structure
 
 ```
 xai-meta-learning/
 │
-├── app.py                          # 🌐 Flask web sunucusu (ana uygulama)
-├── main.py                         # 🚀 Pipeline giriş noktası
-├── requirements.txt                # 📦 Python bağımlılıkları
-├── README.md                       # 📄 Bu dosya
+├── app.py                          # 🌐 Flask web server (main application)
+├── main.py                         # 🚀 Pipeline entry point
+├── requirements.txt                # 📦 Python dependencies
+├── README.md                       # 📄 This file
 │
-├── src/                            # 🏭 ML Pipeline Modülleri
-│   ├── lcbench_api.py              #    LCBench API sarmalayıcısı
-│   ├── data_engineering.py         #    Ham veriden özellik çıkarımı
-│   ├── data_preprocessing.py       #    Veri temizleme ve ön işleme
-│   ├── model_training.py           #    Model eğitimi (LightGBM vs RandomForest)
-│   └── xai_explainer.py            #    SHAP analizi ve görselleştirme
+├── src/                            # 🏭 ML Pipeline Modules
+│   ├── lcbench_api.py              #    LCBench API wrapper
+│   ├── data_engineering.py         #    Feature extraction from raw data
+│   ├── data_preprocessing.py       #    Data cleaning & preprocessing
+│   ├── model_training.py           #    Model training (LightGBM vs RandomForest)
+│   └── xai_explainer.py            #    SHAP analysis & visualization
 │
-├── models/                         # 🤖 Eğitilmiş Model Dosyaları
-│   ├── meta_model.pkl              #    LightGBM sınıflandırıcı (~352 KB)
+├── models/                         # 🤖 Trained Model Artifacts
+│   ├── meta_model.pkl              #    LightGBM classifier (~352 KB)
 │   └── data_imputer.pkl            #    SimpleImputer (~5 KB)
 │
 ├── data/
-│   ├── raw/                        # 📥 Ham Veriler
-│   │   ├── data_2k.json            #    LCBench ham veri seti (3.1 GB) ⚠️ Git dışında
-│   │   └── metafeatures.json       #    Veri seti meta özellikleri
-│   └── processed/                  # 📊 İşlenmiş Veriler
-│       ├── lcbench_features.csv    #    Çıkarılmış özellik seti (95 MB) ⚠️ Git dışında
-│       ├── lcbench_features_clean.csv  # Temizlenmiş veri (86 MB) ⚠️ Git dışında
-│       └── X_test_sample.csv       #    Test verisi (~27 MB, 14K örnek)
+│   ├── raw/                        # 📥 Raw Data
+│   │   ├── data_2k.json            #    LCBench raw dataset (3.1 GB) ⚠️ not in repo
+│   │   └── metafeatures.json       #    Dataset meta-features
+│   └── processed/                  # 📊 Processed Data
+│       ├── lcbench_features.csv    #    Extracted feature set (95 MB) ⚠️ not in repo
+│       ├── lcbench_features_clean.csv  # Cleaned dataset (86 MB) ⚠️ not in repo
+│       └── X_test_sample.csv       #    Test split (~27 MB, 14K samples)
 │
 ├── templates/
-│   └── index.html                  # 📄 Ana sayfa HTML şablonu
+│   └── index.html                  # 📄 Main page HTML template
 ├── static/
-│   ├── css/style.css               # 🎨 Dark theme CSS
+│   ├── css/style.css               # 🎨 Dark theme stylesheet
 │   └── js/app.js                   # ⚡ Frontend JavaScript
 │
 ├── notebooks/                      # 📓 Jupyter Notebooks
-│   ├── data_analysis.ipynb         #    Keşifsel veri analizi (EDA)
-│   └── feature_analysis.ipynb      #    Özellik analizi
+│   ├── data_analysis.ipynb         #    Exploratory data analysis (EDA)
+│   └── feature_analysis.ipynb      #    Feature analysis & insights
 │
-└── reports/figures/                # 📈 Üretilmiş Görseller
-    ├── shap_summary_plot.png       #    Global SHAP özet grafiği
-    └── shap_force_plot.html        #    Tekil SHAP force plot (interaktif)
+└── reports/figures/                # 📈 Generated Visualizations
+    ├── shap_summary_plot.png       #    Global SHAP summary plot
+    └── shap_force_plot.html        #    Individual SHAP force plot (interactive)
 ```
 
 ---
 
-## ⚙️ Kurulum
+## ⚙️ Installation
 
-### Gereksinimler
+### Prerequisites
 
 - **Python 3.8+**
-- **pip** (Python paket yöneticisi)
+- **pip** (Python package manager)
 
-### 1. Repoyu Klonlayın
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/ynsboztepe/xai-meta-learning.git
 cd xai-meta-learning
 ```
 
-### 2. Sanal Ortam Oluşturun ve Aktifleştirin
+### 2. Create and Activate a Virtual Environment
 
 ```bash
 python3 -m venv venv
@@ -95,34 +95,34 @@ source venv/bin/activate        # macOS / Linux
 # venv\Scripts\activate         # Windows
 ```
 
-### 3. Bağımlılıkları Yükleyin
+### 3. Install Dependencies
 
 ```bash
 pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 4. Büyük Veri Dosyalarını Edinin
+### 4. Obtain Large Data Files
 
-GitHub'ın 100 MB dosya limiti nedeniyle bazı büyük veri dosyaları repo'ya dahil edilmemiştir. Uygulamanın **Dashboard** sekmesinin tam çalışabilmesi için bu dosyaların temin edilmesi gerekir:
+Due to GitHub's 100 MB file size limit, some large data files are excluded from the repository. The table below shows how to obtain them if needed:
 
-| Dosya | Boyut | Gereklilik | Nasıl Elde Edilir? |
+| File | Size | Required For | How to Obtain |
 |---|---|---|---|
-| `data/raw/data_2k.json` | 3.1 GB | Pipeline'ı sıfırdan çalıştırmak için | [LCBench veri setinden](https://github.com/automl/LCBench) indirin |
-| `data/processed/lcbench_features.csv` | 95 MB | Opsiyonel (ara çıktı) | `python src/data_engineering.py` |
-| `data/processed/lcbench_features_clean.csv` | 86 MB | Dashboard sekmesi için | `python src/data_preprocessing.py` |
+| `data/raw/data_2k.json` | 3.1 GB | Running the full pipeline from scratch | Download from [LCBench](https://github.com/automl/LCBench) |
+| `data/processed/lcbench_features.csv` | 95 MB | Optional (intermediate output) | `python src/data_engineering.py` |
+| `data/processed/lcbench_features_clean.csv` | 86 MB | Dashboard tab (global statistics) | `python src/data_preprocessing.py` |
 
-> **Not:** `Tahmin` ve `Test Verileri` sekmeleri büyük dosyalar olmadan da çalışır. Yalnızca repo'daki `X_test_sample.csv` (27 MB) ve model dosyaları yeterlidir.
+> **Note:** The **Prediction** and **Test Explorer** tabs work out of the box without the large files. Only the included `X_test_sample.csv` (27 MB) and model files are needed.
 
 ---
 
-## 🚀 Uygulamayı Çalıştırma
+## 🚀 Running the Application
 
 ```bash
 python app.py
 ```
 
-Başarılı çalıştığında terminalde şu çıktıyı göreceksiniz:
+On successful startup, you should see:
 
 ```
 📦 Model ve bileşenler yükleniyor...
@@ -133,48 +133,48 @@ Başarılı çalıştığında terminalde şu çıktıyı göreceksiniz:
  * Running on http://127.0.0.1:5000
 ```
 
-Tarayıcıda **[http://127.0.0.1:5000](http://127.0.0.1:5000)** adresine giderek uygulamayı açabilirsiniz.
+Open **[http://127.0.0.1:5000](http://127.0.0.1:5000)** in your browser.
 
 ---
 
-## 🖥️ Uygulama Sekmeleri
+## 🖥️ Application Tabs
 
-### 1. 📊 Dashboard — Genel Bakış
+### 1. 📊 Dashboard — Global Overview
 
-- 70,000+ konfigürasyonun başarı/başarısızlık dağılımı
-- SHAP tabanlı global özellik önem sıralaması
-- Model performans metrikleri
+- Success/failure distribution across 70,000+ configurations
+- SHAP-based global feature importance ranking
+- Model metadata and performance metrics
 
-### 2. 🎯 Tahmin — Konfigürasyon Testi
+### 2. 🎯 Prediction — Configuration Testing
 
-- **Hazır Senaryolar**: Optimal, sınırda ve başarısız konfigürasyonları tek tıkla test edin
-- **Manuel Giriş**: 8 hiperparametre + 10 zaman serisi özelliği girerek kendi konfigürasyonunuzu analiz edin
-- **SHAP Kök Neden Analizi**: Her özelliğin tahmine olan katkısını görselleştirin
+- **Pre-built Scenarios** — Test optimal, borderline, and failing configurations with one click
+- **Manual Input** — Enter 8 hyperparameters + 10 time-series features to analyze your own configuration
+- **SHAP Root Cause Analysis** — Visual breakdown of each feature's contribution to the prediction
 
-### 3. 🔬 Test Verileri Gezgini
+### 3. 🔬 Test Data Explorer
 
-- Test setindeki 14,000 gerçek konfigürasyonu liste halinde görüntüleyin
-- Herhangi bir konfigürasyona tıklayarak anlık tahmin + SHAP analizi alın
+- Browse 14,000 real configurations from the test set
+- Click any configuration for instant prediction + SHAP analysis
 
 ---
 
-## 🔌 API Endpoint'leri
+## 🔌 API Endpoints
 
-| Endpoint | Metot | Açıklama |
+| Endpoint | Method | Description |
 |---|---|---|
-| `/` | GET | Ana sayfa (HTML arayüz) |
-| `/api/dashboard` | GET | Dashboard istatistikleri ve global SHAP |
-| `/api/features` | GET | Özellik isimleri ve örnek değerler |
-| `/api/scenarios` | GET | Hazır senaryo listesi |
-| `/api/predict` | POST | Manuel konfigürasyon tahmini |
-| `/api/predict_sample` | POST | Test setinden indeks ile tahmin |
-| `/api/predict_batch` | POST | Toplu senaryo karşılaştırması |
-| `/api/test_samples` | GET | Test örnek listesi (ilk 50) |
+| `/` | GET | Main page (HTML interface) |
+| `/api/dashboard` | GET | Dashboard statistics & global SHAP analysis |
+| `/api/features` | GET | Feature names and sample values |
+| `/api/scenarios` | GET | Pre-built scenario list |
+| `/api/predict` | POST | Predict from manual feature input |
+| `/api/predict_sample` | POST | Predict a specific test sample by index |
+| `/api/predict_batch` | POST | Batch prediction for scenario comparison |
+| `/api/test_samples` | GET | List of test samples (first 50) |
 
-### Örnek API Kullanımı
+### Example Usage
 
 ```bash
-# Bir test örneğini tahmin et
+# Predict a specific test sample
 curl -X POST http://127.0.0.1:5000/api/predict_sample \
   -H "Content-Type: application/json" \
   -d '{"index": 42}'
@@ -182,52 +182,52 @@ curl -X POST http://127.0.0.1:5000/api/predict_sample \
 
 ---
 
-## 🔄 ML Pipeline (Sıfırdan Çalıştırma)
+## 🔄 ML Pipeline (Reproducing from Scratch)
 
-Eğer modeli sıfırdan eğitmek veya veri setini yeniden işlemek isterseniz, pipeline'ı sırasıyla çalıştırın:
+To retrain the model or reprocess the dataset from scratch, run the pipeline steps in order:
 
 ```bash
-# 1. Ham veriden özellik çıkarımı (data_2k.json gerekli — 3.1 GB)
+# Step 1: Feature extraction from raw data (requires data_2k.json — 3.1 GB)
 python src/data_engineering.py
 
-# 2. Veri temizleme ve ön işleme
+# Step 2: Data cleaning and preprocessing
 python src/data_preprocessing.py
 
-# 3. Model eğitimi (LightGBM vs RandomForest yarıştırması)
+# Step 3: Model training (LightGBM vs RandomForest spot-checking)
 python src/model_training.py
 
-# 4. SHAP analizi ve rapor üretimi
+# Step 4: SHAP analysis and report generation
 python src/xai_explainer.py
 ```
 
-> **Önemli:** 1. adım için `data/raw/data_2k.json` (3.1 GB) dosyasının mevcut olması gerekir. Bu dosya [LCBench](https://github.com/automl/LCBench) projesinden indirilebilir.
+> **Important:** Step 1 requires the `data/raw/data_2k.json` file (3.1 GB), which can be downloaded from the [LCBench](https://github.com/automl/LCBench) project.
 
 ---
 
-## 🧪 Teknik Detaylar
+## 🧪 Technical Details
 
-| Bileşen | Detay |
+| Component | Details |
 |---|---|
 | **Meta-Learner** | LightGBM Classifier (n_estimators=100, max_depth=7) |
-| **Sınıf Dengeleme** | SMOTE (Synthetic Minority Oversampling) |
-| **Eksik Veri** | SimpleImputer (median stratejisi) |
-| **Açıklanabilirlik** | SHAP TreeExplainer |
-| **Başarı Eşiği** | 50. epoch'ta val_accuracy ≥ %80 |
-| **Özellik Sayısı** | 128 (8 HP + 10 zaman serisi + 110 meta-özellik) |
-| **Veri Seti** | LCBench — ~70,000 konfigürasyon, 35 veri seti |
+| **Class Balancing** | SMOTE (Synthetic Minority Oversampling Technique) |
+| **Missing Data** | SimpleImputer (median strategy) |
+| **Explainability** | SHAP TreeExplainer |
+| **Success Threshold** | val_accuracy ≥ 80% at epoch 50 |
+| **Feature Count** | 128 (8 hyperparams + 10 time-series + 110 meta-features) |
+| **Dataset** | LCBench — ~70,000 configurations across 35 datasets |
 | **Backend** | Flask (Python) |
 | **Frontend** | Vanilla HTML/CSS/JS (Dark theme) |
 
 ---
 
-## 📝 Lisans
+## 📝 License
 
-Bu proje akademik / eğitim amaçlıdır.
+This project is intended for academic and educational purposes.
 
 ---
 
-## 🙏 Teşekkürler
+## 🙏 Acknowledgements
 
-- [LCBench](https://github.com/automl/LCBench) — Veri seti
-- [SHAP](https://github.com/shap/shap) — Açıklanabilir yapay zeka kütüphanesi
+- [LCBench](https://github.com/automl/LCBench) — Benchmark dataset for neural architecture search
+- [SHAP](https://github.com/shap/shap) — Explainable AI library
 - [LightGBM](https://github.com/microsoft/LightGBM) — Gradient boosting framework
